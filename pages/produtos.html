@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confira todos os produtos para seu pet - Rações, brinquedos, acessórios e muito mais!">
+    <title>Produtos - Pet Vida Mansa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Frete grátis acima de R$ 199</span>
+                <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+                <span><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </a>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="O que seu pet precisa hoje?">
+                    <button type="button" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="conta.html" class="header-action">
+                        <i class="fas fa-user"></i>
+                        <span>Minha Conta</span>
+                    </a>
+                    <a href="favoritos.html" class="header-action">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                        <span class="badge" id="favorites-count">0</span>
+                    </a>
+                    <a href="#" class="header-action cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Início</a></li>
+                <li class="has-dropdown">
+                    <a href="produtos.html?categoria=caes"><i class="fas fa-dog"></i> Cães <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="produtos.html?categoria=racoes-caes">Rações</a></li>
+                        <li><a href="produtos.html?categoria=petiscos-caes">Petiscos</a></li>
+                        <li><a href="produtos.html?categoria=brinquedos-caes">Brinquedos</a></li>
+                        <li><a href="produtos.html?categoria=camas-caes">Camas e Casas</a></li>
+                        <li><a href="produtos.html?categoria=higiene-caes">Higiene</a></li>
+                        <li><a href="produtos.html?categoria=coleiras-caes">Coleiras e Guias</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="produtos.html?categoria=gatos"><i class="fas fa-cat"></i> Gatos <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="produtos.html?categoria=racoes-gatos">Rações</a></li>
+                        <li><a href="produtos.html?categoria=petiscos-gatos">Petiscos</a></li>
+                        <li><a href="produtos.html?categoria=brinquedos-gatos">Brinquedos</a></li>
+                        <li><a href="produtos.html?categoria=camas-gatos">Camas e Tocas</a></li>
+                        <li><a href="produtos.html?categoria=higiene-gatos">Higiene e Areia</a></li>
+                        <li><a href="produtos.html?categoria=arranhadores">Arranhadores</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="produtos.html"><i class="fas fa-dove"></i> Outros Pets <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="produtos.html?categoria=aves">Aves</a></li>
+                        <li><a href="produtos.html?categoria=peixes">Peixes</a></li>
+                        <li><a href="produtos.html?categoria=roedores">Roedores</a></li>
+                    </ul>
+                </li>
+                <li><a href="produtos.html?categoria=farmacia"><i class="fas fa-medkit"></i> Farmácia</a></li>
+                <li><a href="produtos.html?ofertas=true"><i class="fas fa-tags"></i> Ofertas</a></li>
+                <li><a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nossos Produtos</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Produtos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Page Content -->
+    <section class="products-page">
+        <div class="container">
+            <div class="products-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <form id="filters-form">
+                        <div class="filter-section">
+                            <h3>Categorias</h3>
+                            <div class="filter-options">
+                                <label>
+                                    <input type="checkbox" name="category" value="caes">
+                                    Cães
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="category" value="gatos">
+                                    Gatos
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="category" value="aves">
+                                    Aves
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="category" value="peixes">
+                                    Peixes
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="category" value="roedores">
+                                    Roedores
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Preço</h3>
+                            <div class="price-range">
+                                <input type="number" name="min-price" placeholder="Min">
+                                <span>-</span>
+                                <input type="number" name="max-price" placeholder="Max">
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Tipo de Produto</h3>
+                            <div class="filter-options">
+                                <label>
+                                    <input type="checkbox" name="type" value="racoes">
+                                    Rações
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="type" value="petiscos">
+                                    Petiscos
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="type" value="brinquedos">
+                                    Brinquedos
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="type" value="higiene">
+                                    Higiene
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="type" value="acessorios">
+                                    Acessórios
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-buttons">
+                            <button type="button" class="btn btn-primary apply-filters">Filtrar</button>
+                            <button type="button" class="btn btn-secondary clear-filters">Limpar</button>
+                        </div>
+                    </form>
+                </aside>
+
+                <!-- Products Content -->
+                <div class="products-content">
+                    <div class="products-toolbar">
+                        <span class="products-count" id="products-count">40 produtos encontrados</span>
+                        <div class="products-sort">
+                            <label>Ordenar por:</label>
+                            <select id="sort-select">
+                                <option value="">Relevância</option>
+                                <option value="price-asc">Menor preço</option>
+                                <option value="price-desc">Maior preço</option>
+                                <option value="name">Nome A-Z</option>
+                                <option value="rating">Melhor avaliados</option>
+                                <option value="vendidos">Mais vendidos</option>
+                            </select>
+                        </div>
+                        <div class="products-view">
+                            <button class="view-btn grid active"><i class="fas fa-th"></i></button>
+                            <button class="view-btn list"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="products-grid">
+                        <!-- Products will be loaded via JavaScript -->
+                    </div>
+
+                    <div class="pagination">
+                        <a href="#" class="active">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <span>...</span>
+                        <a href="#">10</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </div>
+                    <p>Tudo para o seu pet com os melhores preços e qualidade. Há mais de 10 anos cuidando dos seus melhores amigos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Como Comprar</a></li>
+                        <li><a href="#">Formas de Pagamento</a></li>
+                        <li><a href="#">Política de Entrega</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Rua dos Pets, 123 - São Paulo/SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pet Vida Mansa. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+            <a href="carrinho.html" class="btn btn-secondary btn-block">Ver Carrinho</a>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Initialize products page with all products
+        document.addEventListener('DOMContentLoaded', () => {
+            const productsGrid = document.getElementById('products-grid');
+            if (productsGrid) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const category = urlParams.get('categoria');
+                const search = urlParams.get('busca');
+                const onSale = urlParams.get('ofertas') === 'true';
+
+                let productsToShow = window.products;
+
+                if (category) {
+                    productsToShow = productsToShow.filter(p =>
+                        p.category === category || p.pet === category ||
+                        p.category.includes(category)
+                    );
+                }
+
+                if (search) {
+                    const searchTerm = search.toLowerCase();
+                    productsToShow = productsToShow.filter(p =>
+                        p.name.toLowerCase().includes(searchTerm) ||
+                        p.categoryName.toLowerCase().includes(searchTerm) ||
+                        p.description.toLowerCase().includes(searchTerm)
+                    );
+                }
+
+                if (onSale) {
+                    productsToShow = productsToShow.filter(p => p.badge === 'sale');
+                }
+
+                document.getElementById('products-count').textContent =
+                    `${productsToShow.length} produtos encontrados`;
+
+                productsGrid.innerHTML = productsToShow.map(product => createProductCard(product)).join('');
+
+                if (window.favorites) {
+                    window.favorites.updateFavoritesUI();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

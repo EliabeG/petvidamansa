@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pet Vida Mansa - Tudo para o seu pet com os melhores preços e qualidade. Rações, brinquedos, acessórios e muito mais!">
+    <title>Pet Vida Mansa - Tudo para o seu Pet!</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Frete grátis acima de R$ 199</span>
+                <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+                <span><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </a>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="O que seu pet precisa hoje?">
+                    <button type="button" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="pages/conta.html" class="header-action">
+                        <i class="fas fa-user"></i>
+                        <span>Minha Conta</span>
+                    </a>
+                    <a href="pages/favoritos.html" class="header-action">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                        <span class="badge" id="favorites-count">0</span>
+                    </a>
+                    <a href="#" class="header-action cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Início</a></li>
+                <li class="has-dropdown">
+                    <a href="pages/produtos.html"><i class="fas fa-dog"></i> Cães <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="pages/produtos.html?categoria=racoes-caes">Rações</a></li>
+                        <li><a href="pages/produtos.html?categoria=petiscos-caes">Petiscos</a></li>
+                        <li><a href="pages/produtos.html?categoria=brinquedos-caes">Brinquedos</a></li>
+                        <li><a href="pages/produtos.html?categoria=camas-caes">Camas e Casas</a></li>
+                        <li><a href="pages/produtos.html?categoria=higiene-caes">Higiene</a></li>
+                        <li><a href="pages/produtos.html?categoria=coleiras-caes">Coleiras e Guias</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="pages/produtos.html"><i class="fas fa-cat"></i> Gatos <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="pages/produtos.html?categoria=racoes-gatos">Rações</a></li>
+                        <li><a href="pages/produtos.html?categoria=petiscos-gatos">Petiscos</a></li>
+                        <li><a href="pages/produtos.html?categoria=brinquedos-gatos">Brinquedos</a></li>
+                        <li><a href="pages/produtos.html?categoria=camas-gatos">Camas e Tocas</a></li>
+                        <li><a href="pages/produtos.html?categoria=higiene-gatos">Higiene e Areia</a></li>
+                        <li><a href="pages/produtos.html?categoria=arranhadores">Arranhadores</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="pages/produtos.html"><i class="fas fa-dove"></i> Outros Pets <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="pages/produtos.html?categoria=aves">Aves</a></li>
+                        <li><a href="pages/produtos.html?categoria=peixes">Peixes</a></li>
+                        <li><a href="pages/produtos.html?categoria=roedores">Roedores</a></li>
+                        <li><a href="pages/produtos.html?categoria=repteis">Répteis</a></li>
+                    </ul>
+                </li>
+                <li><a href="pages/produtos.html?categoria=farmacia"><i class="fas fa-medkit"></i> Farmácia</a></li>
+                <li><a href="pages/produtos.html?ofertas=true"><i class="fas fa-tags"></i> Ofertas</a></li>
+                <li><a href="pages/sobre.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                <li><a href="pages/contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="banner-slider" id="banner-slider">
+            <div class="banner-slide active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="container">
+                    <div class="banner-content">
+                        <h1>Seu Pet Merece o Melhor!</h1>
+                        <p>Encontre tudo que seu amigo de quatro patas precisa com até 40% de desconto</p>
+                        <a href="pages/produtos.html" class="btn btn-primary">Ver Ofertas</a>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fas fa-dog"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="container">
+                    <div class="banner-content">
+                        <h1>Frete Grátis!</h1>
+                        <p>Em compras acima de R$ 199 para todo o Brasil</p>
+                        <a href="pages/produtos.html" class="btn btn-primary">Comprar Agora</a>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="container">
+                    <div class="banner-content">
+                        <h1>Novidades para Gatos!</h1>
+                        <p>Confira nossa nova linha de arranhadores e brinquedos</p>
+                        <a href="pages/produtos.html?categoria=gatos" class="btn btn-primary">Conferir</a>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fas fa-cat"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="banner-dots" id="banner-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+        <button class="banner-arrow prev" id="banner-prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" id="banner-next"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Entrega Rápida</h3>
+                    <p>Receba em até 24h na sua região</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Compra Segura</h3>
+                    <p>Seus dados 100% protegidos</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Troca Fácil</h3>
+                    <p>30 dias para trocar ou devolver</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Suporte 24h</h3>
+                    <p>Estamos sempre aqui para ajudar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Categorias</h2>
+            <div class="categories-grid">
+                <a href="pages/produtos.html?categoria=caes" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-dog"></i>
+                    </div>
+                    <h3>Cães</h3>
+                    <span>+500 produtos</span>
+                </a>
+                <a href="pages/produtos.html?categoria=gatos" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-cat"></i>
+                    </div>
+                    <h3>Gatos</h3>
+                    <span>+350 produtos</span>
+                </a>
+                <a href="pages/produtos.html?categoria=aves" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <h3>Aves</h3>
+                    <span>+150 produtos</span>
+                </a>
+                <a href="pages/produtos.html?categoria=peixes" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3>Peixes</h3>
+                    <span>+200 produtos</span>
+                </a>
+                <a href="pages/produtos.html?categoria=roedores" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hippo"></i>
+                    </div>
+                    <h3>Roedores</h3>
+                    <span>+80 produtos</span>
+                </a>
+                <a href="pages/produtos.html?categoria=farmacia" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-medkit"></i>
+                    </div>
+                    <h3>Farmácia</h3>
+                    <span>+300 produtos</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Produtos em Destaque</h2>
+                <a href="pages/produtos.html" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <!-- Products will be loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+        <div class="container">
+            <div class="promo-content">
+                <div class="promo-text">
+                    <span class="promo-tag">Oferta Especial</span>
+                    <h2>Rações Premium com até 30% OFF</h2>
+                    <p>Aproveite nossa promoção de rações premium para cães e gatos. Ofertas válidas enquanto durarem os estoques!</p>
+                    <a href="pages/produtos.html?categoria=racoes" class="btn btn-primary">Aproveitar Oferta</a>
+                </div>
+                <div class="promo-image">
+                    <i class="fas fa-bone"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mais Vendidos</h2>
+                <a href="pages/produtos.html?ordenar=vendidos" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="best-sellers">
+                <!-- Products will be loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="brands">
+        <div class="container">
+            <h2 class="section-title">Marcas Parceiras</h2>
+            <div class="brands-slider">
+                <div class="brand-item">
+                    <span>PremieR</span>
+                </div>
+                <div class="brand-item">
+                    <span>Royal Canin</span>
+                </div>
+                <div class="brand-item">
+                    <span>Pedigree</span>
+                </div>
+                <div class="brand-item">
+                    <span>Whiskas</span>
+                </div>
+                <div class="brand-item">
+                    <span>Golden</span>
+                </div>
+                <div class="brand-item">
+                    <span>GranPlus</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Receba Ofertas Exclusivas!</h2>
+                    <p>Cadastre-se e receba promoções e novidades em primeira mão</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </div>
+                    <p>Tudo para o seu pet com os melhores preços e qualidade. Há mais de 10 anos cuidando dos seus melhores amigos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="pages/sobre.html">Sobre Nós</a></li>
+                        <li><a href="pages/contato.html">Contato</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Como Comprar</a></li>
+                        <li><a href="#">Formas de Pagamento</a></li>
+                        <li><a href="#">Política de Entrega</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Rua dos Pets, 123 - São Paulo/SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</li>
+                        <li><i class="fas fa-clock"></i> Seg a Sex: 8h às 18h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pet Vida Mansa. Todos os direitos reservados.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-pix"></i>
+                    <i class="fas fa-barcode"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded via JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <a href="pages/checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+            <a href="pages/carrinho.html" class="btn btn-secondary btn-block">Ver Carrinho</a>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

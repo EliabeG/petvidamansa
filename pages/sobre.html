@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a Pet Vida Mansa - Há mais de 10 anos cuidando dos seus melhores amigos com amor e dedicação.">
+    <title>Sobre Nós - Pet Vida Mansa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Frete grátis acima de R$ 199</span>
+                <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+                <span><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </a>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="O que seu pet precisa hoje?">
+                    <button type="button" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="conta.html" class="header-action">
+                        <i class="fas fa-user"></i>
+                        <span>Minha Conta</span>
+                    </a>
+                    <a href="favoritos.html" class="header-action">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                        <span class="badge" id="favorites-count">0</span>
+                    </a>
+                    <a href="#" class="header-action cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Início</a></li>
+                <li class="has-dropdown">
+                    <a href="produtos.html?categoria=caes"><i class="fas fa-dog"></i> Cães <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="produtos.html?categoria=racoes-caes">Rações</a></li>
+                        <li><a href="produtos.html?categoria=petiscos-caes">Petiscos</a></li>
+                        <li><a href="produtos.html?categoria=brinquedos-caes">Brinquedos</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="produtos.html?categoria=gatos"><i class="fas fa-cat"></i> Gatos <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="produtos.html?categoria=racoes-gatos">Rações</a></li>
+                        <li><a href="produtos.html?categoria=petiscos-gatos">Petiscos</a></li>
+                        <li><a href="produtos.html?categoria=brinquedos-gatos">Brinquedos</a></li>
+                    </ul>
+                </li>
+                <li><a href="produtos.html?categoria=farmacia"><i class="fas fa-medkit"></i> Farmácia</a></li>
+                <li><a href="produtos.html?ofertas=true"><i class="fas fa-tags"></i> Ofertas</a></li>
+                <li><a href="sobre.html" class="active"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Sobre Nós</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Sobre Nós</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="content-page">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Nossa História</h2>
+                    <p>A Pet Vida Mansa nasceu em 2014 do amor incondicional pelos animais. O que começou como uma pequena loja de bairro, hoje se tornou uma referência em produtos e cuidados para pets em todo o Brasil.</p>
+                    <p>Nossa missão é proporcionar a melhor experiência de compra para tutores que buscam qualidade, variedade e preços justos para seus companheiros de quatro patas.</p>
+                    <p>Trabalhamos apenas com as melhores marcas do mercado, garantindo que cada produto oferecido atenda aos mais altos padrões de qualidade e segurança para o seu pet.</p>
+                </div>
+                <div class="content-image">
+                    <i class="fas fa-paw"></i>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features" style="padding: 60px 0;">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>+50.000</h3>
+                        <p>Clientes satisfeitos</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-box"></i>
+                        <h3>+10.000</h3>
+                        <p>Produtos disponíveis</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-truck"></i>
+                        <h3>+100.000</h3>
+                        <p>Entregas realizadas</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-star"></i>
+                        <h3>10 Anos</h3>
+                        <p>De experiência</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission, Vision, Values -->
+            <div class="content-grid" style="margin-top: 40px;">
+                <div class="content-text">
+                    <h2>Missão</h2>
+                    <p>Proporcionar bem-estar e felicidade para os pets e seus tutores, oferecendo produtos de qualidade com o melhor atendimento.</p>
+
+                    <h2 style="margin-top: 30px;">Visão</h2>
+                    <p>Ser a maior e mais confiável loja de produtos para pets do Brasil, reconhecida pela excelência em atendimento e qualidade.</p>
+
+                    <h2 style="margin-top: 30px;">Valores</h2>
+                    <ul style="color: var(--text-light); line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Amor e respeito pelos animais</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Qualidade em tudo que fazemos</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Transparência e honestidade</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Compromisso com o cliente</li>
+                        <li><i class="fas fa-check" style="color: var(--primary-color); margin-right: 10px;"></i> Sustentabilidade e responsabilidade social</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section style="padding: 60px 0; background-color: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Nossa Equipe</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Contamos com uma equipe apaixonada por animais, pronta para oferecer o melhor atendimento.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Atendimento</h3>
+                    <p>Equipe treinada para tirar todas as suas dúvidas</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Veterinários</h3>
+                    <p>Profissionais para orientação nutricional</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck-loading"></i>
+                    <h3>Logística</h3>
+                    <p>Time dedicado para entregas rápidas</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Suporte</h3>
+                    <p>Disponível para ajudar sempre que precisar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </div>
+                    <p>Tudo para o seu pet com os melhores preços e qualidade. Há mais de 10 anos cuidando dos seus melhores amigos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Como Comprar</a></li>
+                        <li><a href="#">Formas de Pagamento</a></li>
+                        <li><a href="#">Política de Entrega</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Rua dos Pets, 123 - São Paulo/SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pet Vida Mansa. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+            <a href="carrinho.html" class="btn btn-secondary btn-block">Ver Carrinho</a>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

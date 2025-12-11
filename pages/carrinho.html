@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seu carrinho de compras - Pet Vida Mansa">
+    <title>Carrinho - Pet Vida Mansa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Frete grátis acima de R$ 199</span>
+                <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+                <span><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </a>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="O que seu pet precisa hoje?">
+                    <button type="button" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="conta.html" class="header-action">
+                        <i class="fas fa-user"></i>
+                        <span>Minha Conta</span>
+                    </a>
+                    <a href="favoritos.html" class="header-action">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                        <span class="badge" id="favorites-count">0</span>
+                    </a>
+                    <a href="carrinho.html" class="header-action">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="produtos.html"><i class="fas fa-box"></i> Produtos</a></li>
+                <li><a href="produtos.html?ofertas=true"><i class="fas fa-tags"></i> Ofertas</a></li>
+                <li><a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Meu Carrinho</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Carrinho</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-page">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Table -->
+                <div class="cart-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Preço</th>
+                                <th>Quantidade</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-table-body">
+                            <!-- Cart items will be loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Frete</span>
+                        <span id="cart-shipping">A calcular</span>
+                    </div>
+                    <div class="coupon-form">
+                        <input type="text" placeholder="Cupom de desconto">
+                        <button class="btn btn-secondary">Aplicar</button>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="cart-total-page">R$ 0,00</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary btn-block">
+                        <i class="fas fa-lock"></i> Finalizar Compra
+                    </a>
+                    <a href="produtos.html" class="btn btn-secondary btn-block">
+                        <i class="fas fa-arrow-left"></i> Continuar Comprando
+                    </a>
+                </div>
+            </div>
+
+            <!-- Shipping Calculator -->
+            <div style="margin-top: 40px; background: var(--bg-light); padding: 30px; border-radius: var(--radius-lg);">
+                <h3 style="margin-bottom: 20px;"><i class="fas fa-truck" style="color: var(--primary-color); margin-right: 10px;"></i> Calcular Frete</h3>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+                    <div class="form-group" style="margin: 0; flex: 1; min-width: 200px;">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+                    </div>
+                    <button class="btn btn-primary" id="calc-shipping" style="height: 48px;">
+                        Calcular
+                    </button>
+                    <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" style="color: var(--primary-color); font-size: 14px;">
+                        Não sei meu CEP
+                    </a>
+                </div>
+                <div id="shipping-result" style="margin-top: 20px; display: none;">
+                    <!-- Shipping options will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="products-section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Você também pode gostar</h2>
+            <div class="products-grid" id="related-products">
+                <!-- Products will be loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </div>
+                    <p>Tudo para o seu pet com os melhores preços e qualidade.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Como Comprar</a></li>
+                        <li><a href="#">Formas de Pagamento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pet Vida Mansa. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load related products
+            const relatedContainer = document.getElementById('related-products');
+            if (relatedContainer) {
+                const relatedProducts = window.getBestSellers().slice(0, 4);
+                relatedContainer.innerHTML = relatedProducts.map(product => createProductCard(product)).join('');
+            }
+
+            // Shipping calculator
+            const calcBtn = document.getElementById('calc-shipping');
+            const cepInput = document.getElementById('cep');
+            const shippingResult = document.getElementById('shipping-result');
+
+            // Format CEP input
+            cepInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 5) {
+                    value = value.substring(0, 5) + '-' + value.substring(5, 8);
+                }
+                e.target.value = value;
+            });
+
+            calcBtn.addEventListener('click', () => {
+                const cep = cepInput.value.replace(/\D/g, '');
+                if (cep.length !== 8) {
+                    showToast('Por favor, insira um CEP válido', 'error');
+                    return;
+                }
+
+                // Simulate shipping calculation
+                shippingResult.style.display = 'block';
+                shippingResult.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <label style="display: flex; align-items: center; gap: 15px; padding: 15px; background: white; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--border-color);">
+                            <input type="radio" name="shipping" value="pac" checked>
+                            <div style="flex: 1;">
+                                <strong>PAC - Correios</strong>
+                                <p style="font-size: 13px; color: var(--text-light); margin: 0;">Entrega em 5 a 8 dias úteis</p>
+                            </div>
+                            <span style="font-weight: 600; color: var(--primary-color);">R$ 19,90</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 15px; padding: 15px; background: white; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--border-color);">
+                            <input type="radio" name="shipping" value="sedex">
+                            <div style="flex: 1;">
+                                <strong>SEDEX - Correios</strong>
+                                <p style="font-size: 13px; color: var(--text-light); margin: 0;">Entrega em 2 a 3 dias úteis</p>
+                            </div>
+                            <span style="font-weight: 600; color: var(--primary-color);">R$ 34,90</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 15px; padding: 15px; background: white; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--accent-color);">
+                            <input type="radio" name="shipping" value="free">
+                            <div style="flex: 1;">
+                                <strong style="color: var(--accent-color);">Frete Grátis</strong>
+                                <p style="font-size: 13px; color: var(--text-light); margin: 0;">Em compras acima de R$ 199</p>
+                            </div>
+                            <span style="font-weight: 600; color: var(--accent-color);">Grátis</span>
+                        </label>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

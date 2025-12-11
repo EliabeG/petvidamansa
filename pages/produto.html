@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalhes do produto - Pet Vida Mansa">
+    <title>Produto - Pet Vida Mansa</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-detail {
+            padding: 40px 0;
+        }
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .product-gallery {
+            position: relative;
+        }
+        .product-main-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-main-image i {
+            font-size: 150px;
+            color: var(--border-color);
+        }
+        .product-detail-info h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .product-detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .product-detail-rating i {
+            color: var(--warning-color);
+        }
+        .product-detail-price {
+            margin-bottom: 25px;
+        }
+        .product-detail-price .old-price {
+            font-size: 18px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-right: 15px;
+        }
+        .product-detail-price .current-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .product-detail-price .installments {
+            display: block;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        .product-description {
+            margin-bottom: 25px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .product-quantity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+        }
+        .quantity-selector button {
+            width: 45px;
+            height: 45px;
+            border: none;
+            background: none;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .quantity-selector button:hover {
+            background: var(--bg-light);
+        }
+        .quantity-selector input {
+            width: 60px;
+            height: 45px;
+            border: none;
+            text-align: center;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .product-actions-detail {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .product-actions-detail .btn {
+            flex: 1;
+            padding: 15px 30px;
+        }
+        .product-meta {
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+        .product-meta p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .product-meta strong {
+            color: var(--text-color);
+        }
+        .product-tabs {
+            margin-top: 60px;
+        }
+        .tabs-header {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        .tab-content {
+            padding: 30px 0;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Frete grátis acima de R$ 199</span>
+                <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </a>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="O que seu pet precisa hoje?">
+                    <button type="button" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions">
+                    <a href="conta.html" class="header-action">
+                        <i class="fas fa-user"></i>
+                        <span>Minha Conta</span>
+                    </a>
+                    <a href="favoritos.html" class="header-action">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                        <span class="badge" id="favorites-count">0</span>
+                    </a>
+                    <a href="#" class="header-action cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="produtos.html"><i class="fas fa-box"></i> Produtos</a></li>
+                <li><a href="produtos.html?ofertas=true"><i class="fas fa-tags"></i> Ofertas</a></li>
+                <li><a href="sobre.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div style="background: var(--bg-light); padding: 15px 0;">
+        <div class="container">
+            <div class="breadcrumb" style="justify-content: flex-start; color: var(--text-light);">
+                <a href="../index.html" style="color: var(--text-light);">Início</a>
+                <span>/</span>
+                <a href="produtos.html" style="color: var(--text-light);">Produtos</a>
+                <span>/</span>
+                <span id="product-breadcrumb">Produto</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-grid">
+                <div class="product-gallery">
+                    <div class="product-main-image" id="product-image">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                </div>
+                <div class="product-detail-info">
+                    <span class="product-category" id="product-category">Categoria</span>
+                    <h1 id="product-name">Nome do Produto</h1>
+                    <div class="product-detail-rating">
+                        <div id="product-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span id="product-reviews">(0 avaliações)</span>
+                    </div>
+                    <div class="product-detail-price">
+                        <span class="old-price" id="product-old-price"></span>
+                        <span class="current-price" id="product-price">R$ 0,00</span>
+                        <span class="installments" id="product-installments">ou 12x de R$ 0,00 sem juros</span>
+                    </div>
+                    <p class="product-description" id="product-description">
+                        Descrição do produto...
+                    </p>
+                    <div class="product-quantity">
+                        <span>Quantidade:</span>
+                        <div class="quantity-selector">
+                            <button type="button" id="qty-minus">-</button>
+                            <input type="number" id="qty-input" value="1" min="1" max="99">
+                            <button type="button" id="qty-plus">+</button>
+                        </div>
+                    </div>
+                    <div class="product-actions-detail">
+                        <button class="btn btn-primary" id="add-to-cart-detail">
+                            <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                        </button>
+                        <button class="btn btn-secondary" id="buy-now">
+                            <i class="fas fa-bolt"></i> Comprar Agora
+                        </button>
+                    </div>
+                    <div class="product-meta">
+                        <p><strong>Categoria:</strong> <span id="meta-category">-</span></p>
+                        <p><strong>Código:</strong> <span id="meta-code">-</span></p>
+                        <p><strong>Disponibilidade:</strong> <span style="color: var(--accent-color);">Em estoque</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Descrição</button>
+                    <button class="tab-btn" data-tab="specs">Especificações</button>
+                    <button class="tab-btn" data-tab="reviews">Avaliações</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-panel active" id="tab-description">
+                        <p id="tab-description-text">Descrição completa do produto...</p>
+                    </div>
+                    <div class="tab-panel" id="tab-specs">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 15px; font-weight: 600; width: 200px;">Marca</td>
+                                <td style="padding: 15px;">Pet Vida Mansa</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 15px; font-weight: 600;">Categoria</td>
+                                <td style="padding: 15px;" id="spec-category">-</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 15px; font-weight: 600;">Pet</td>
+                                <td style="padding: 15px;" id="spec-pet">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tab-panel" id="tab-reviews">
+                        <div style="text-align: center; padding: 40px;">
+                            <i class="far fa-comment-dots" style="font-size: 48px; color: var(--border-color); margin-bottom: 15px;"></i>
+                            <p style="color: var(--text-light);">Ainda não há avaliações para este produto.</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;">Seja o primeiro a avaliar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="products-section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Produtos Relacionados</h2>
+            <div class="products-grid" id="related-products">
+                <!-- Products will be loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-paw"></i>
+                        <span>Pet Vida Mansa</span>
+                    </div>
+                    <p>Tudo para o seu pet com os melhores preços e qualidade.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Como Comprar</a></li>
+                        <li><a href="#">Formas de Pagamento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@petvidamansa.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pet Vida Mansa. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+
+            // Get product data
+            const product = window.getProductById(productId);
+
+            if (!product) {
+                // Redirect to products page if product not found
+                window.location.href = 'produtos.html';
+                return;
+            }
+
+            // Update page with product data
+            document.title = `${product.name} - Pet Vida Mansa`;
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-category').textContent = product.categoryName;
+            document.getElementById('product-breadcrumb').textContent = product.name;
+            document.getElementById('product-price').textContent = formatPrice(product.price);
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-reviews').textContent = `(${product.reviews} avaliações)`;
+            document.getElementById('tab-description-text').textContent = product.description;
+            document.getElementById('meta-category').textContent = product.categoryName;
+            document.getElementById('meta-code').textContent = `PVM${product.id.toString().padStart(4, '0')}`;
+            document.getElementById('spec-category').textContent = product.categoryName;
+            document.getElementById('spec-pet').textContent = product.pet.charAt(0).toUpperCase() + product.pet.slice(1);
+
+            // Update image
+            const imageContainer = document.getElementById('product-image');
+            imageContainer.innerHTML = `<i class="${product.icon}"></i>`;
+
+            // Update old price
+            if (product.oldPrice) {
+                document.getElementById('product-old-price').textContent = formatPrice(product.oldPrice);
+            }
+
+            // Update installments
+            const installment = product.price / 12;
+            document.getElementById('product-installments').textContent =
+                `ou 12x de ${formatPrice(installment)} sem juros`;
+
+            // Update stars
+            const starsContainer = document.getElementById('product-stars');
+            starsContainer.innerHTML = generateStars(product.rating);
+
+            // Quantity selector
+            const qtyInput = document.getElementById('qty-input');
+            document.getElementById('qty-minus').addEventListener('click', () => {
+                const current = parseInt(qtyInput.value);
+                if (current > 1) qtyInput.value = current - 1;
+            });
+            document.getElementById('qty-plus').addEventListener('click', () => {
+                const current = parseInt(qtyInput.value);
+                if (current < 99) qtyInput.value = current + 1;
+            });
+
+            // Add to cart
+            document.getElementById('add-to-cart-detail').addEventListener('click', () => {
+                const quantity = parseInt(qtyInput.value);
+                if (window.cart) {
+                    window.cart.addItem(product.id, quantity);
+                }
+            });
+
+            // Buy now
+            document.getElementById('buy-now').addEventListener('click', () => {
+                const quantity = parseInt(qtyInput.value);
+                if (window.cart) {
+                    window.cart.addItem(product.id, quantity);
+                    window.location.href = 'checkout.html';
+                }
+            });
+
+            // Tabs
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabPanels.forEach(p => p.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    document.getElementById(`tab-${tab}`).classList.add('active');
+                });
+            });
+
+            // Related products
+            const relatedContainer = document.getElementById('related-products');
+            const relatedProducts = window.products
+                .filter(p => p.category === product.category && p.id !== product.id)
+                .slice(0, 4);
+
+            if (relatedProducts.length > 0) {
+                relatedContainer.innerHTML = relatedProducts.map(p => createProductCard(p)).join('');
+            } else {
+                // Show best sellers if no related products
+                const bestSellers = window.getBestSellers().filter(p => p.id !== product.id).slice(0, 4);
+                relatedContainer.innerHTML = bestSellers.map(p => createProductCard(p)).join('');
+            }
+
+            if (window.favorites) {
+                window.favorites.updateFavoritesUI();
+            }
+        });
+
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+    </script>
+</body>
+</html>
